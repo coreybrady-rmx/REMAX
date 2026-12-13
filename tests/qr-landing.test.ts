@@ -11,6 +11,7 @@ test("a QR scan renders with or without cookie storage, retaining the chosen hea
     assert.equal(response.headers.get("location"), null);
     const html = await response.text();
     assert.match(html, /RE\/MAX Peaks Logan Office/);
+    assert.equal(html.split('src="/_vercel/insights/script.js"').length - 1, 1);
     assert.match(html, /home worth/);
     assert.match(html, /looking to buy/);
     return { html, saved: response.headers.get("set-cookie") };

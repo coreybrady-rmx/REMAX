@@ -9,5 +9,11 @@ export default async function Page() {
   const market = await readSnapshot();
   const jar = await cookies();
   const index = parseHeadlineCookie(jar.get(HEADLINE_COOKIE)?.value) ?? 0;
-  return <Landing market={market} headline={headlineForIndex(index)} />;
+  return (
+    <>
+      {/* The public QR path is served by the brokerage domain, which owns Web Analytics. */}
+      <script defer src="/_vercel/insights/script.js" />
+      <Landing market={market} headline={headlineForIndex(index)} />
+    </>
+  );
 }

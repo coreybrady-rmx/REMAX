@@ -16,6 +16,7 @@ import {
   verifyPassword,
 } from "@/lib/db";
 import { parseCents } from "@/lib/format";
+import { INQUIRY_STORE_UNAVAILABLE, inquiryStorePersists } from "@/lib/inquiry-store";
 import { createSessionToken, readSessionToken, SESSION_COOKIE } from "@/lib/session";
 
 async function requireAdmin() {
@@ -61,6 +62,9 @@ export async function submitInquiry(formData: FormData) {
   const message = String(formData.get("message") ?? "").trim();
   if (name.length < 2 || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10 || message.length > 4000) {
     return { error: "Check the name, email, and message, then try again." };
+  }
+  if (!inquiryStorePersists()) {
+    return { error: INQUIRY_STORE_UNAVAILABLE };
   }
   createInquiry({ name, email, phone, message });
   return { ok: "Your request is stored." };

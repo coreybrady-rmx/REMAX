@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageIntro } from "@/components/SiteChrome";
 import { listPlans } from "@/lib/db";
 import { formatBaths, formatSqft } from "@/lib/format";
+import { publicPath } from "@/lib/public-path";
 import { renderingFor } from "@/lib/renderings";
 
 export const metadata = { title: "Acadia floor plan collection" };
@@ -29,7 +30,7 @@ export default async function PlansPage({
         </p>
       </PageIntro>
       <section className="mx-auto max-w-6xl px-5 py-10">
-        <form className="flex flex-wrap gap-3" action="/plans">
+        <form className="flex flex-wrap gap-3" action={publicPath("/plans")}>
           <label className="text-sm">
             Search
             <input className="mt-1 block border border-ink/15 px-3 py-2" name="q" defaultValue={params.q ?? ""} />

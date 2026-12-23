@@ -12,11 +12,7 @@ export function CompletedRubySection() {
       <div className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="text-4xl">Completed projects</h2>
         <p className="mt-4 max-w-3xl leading-7 text-ink/80">{intro}</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {rubyProjects.map((project) => (
-            <RubyCard key={project.slug} view={viewModel(project)} />
-          ))}
-        </div>
+        <CompletedRubyGrid />
         <p className="mt-6 max-w-3xl leading-7 text-ink/80">
           <Link className="font-bold text-link" href="/contact">
             Request an overview
@@ -25,6 +21,17 @@ export function CompletedRubySection() {
         </p>
       </div>
     </section>
+  );
+}
+
+export function CompletedRubyGrid() {
+  if (!PROJECTS_PUBLISHED) return null;
+  return (
+    <div className="mt-8 grid gap-4 md:grid-cols-2">
+      {rubyProjects.map((project) => (
+        <RubyCard key={project.slug} view={viewModel(project)} />
+      ))}
+    </div>
   );
 }
 

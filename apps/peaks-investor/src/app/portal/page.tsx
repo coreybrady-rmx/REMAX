@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { PageIntro } from "@/components/SiteChrome";
 import { currentSession } from "@/lib/current";
 import { assignedProjects, projectDocuments, projectMilestones } from "@/lib/db";
+import { investorListedDocuments } from "@/lib/document-access";
 
 export const metadata = { title: "Investor dashboard" };
 
@@ -41,7 +42,7 @@ export default async function PortalPage() {
                 ))}
               </ul>
               <ul className="mt-3 text-sm">
-                {projectDocuments(project.id, true).map((document) => (
+                {investorListedDocuments(projectDocuments(project.id, true)).map((document) => (
                   <li key={document.id}>
                     <a className="text-link" href={`/api/documents/${document.id}`}>
                       {document.title}

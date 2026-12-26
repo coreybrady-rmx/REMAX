@@ -384,6 +384,20 @@ export async function setMediaApproval(formData: FormData) {
   return { ok: "Drawing status saved." };
 }
 
+export async function setDocumentApproval(formData: FormData) {
+  await requireAdmin();
+  const documentId = String(formData.get("id") ?? "");
+  if (!documentId) return { error: "Choose a document." };
+  getDb()
+    .prepare("UPDATE documents SET visibility = ?, approval = ? WHERE id = ?")
+    .run(
+      formData.get("visibility") === "public" ? "public" : "private",
+      formData.get("approval") === "approved" ? "approved" : "draft",
+      documentId,
+    );
+  return { ok: "Document status saved." };
+}
+
 function textOrNull(value: FormDataEntryValue | null): string | null {
   const text = String(value ?? "").trim();
   return text ? text : null;

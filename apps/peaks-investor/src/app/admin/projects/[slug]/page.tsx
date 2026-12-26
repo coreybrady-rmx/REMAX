@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { addMilestone, saveActual, saveProject, saveScenario, uploadPrivateFile } from "@/app/actions";
+import { addMilestone, saveActual, saveProject, saveScenario, setDocumentApproval, uploadPrivateFile } from "@/app/actions";
 import { BoundForm } from "@/components/BoundForm";
 import { COST_CATEGORIES } from "@/lib/categories";
 import {
@@ -257,25 +257,41 @@ export default async function AdminProjectPage({
             ))}
           </ul>
         </BoundForm>
-        <BoundForm action={uploadPrivateFile} className="space-y-3 bg-white p-5">
-          <h2 className="text-2xl">Private document</h2>
-          <input type="hidden" name="kind" value="document" />
-          <input type="hidden" name="project_id" value={project.id} />
-          <input type="hidden" name="slug" value={project.slug} />
-          <input className={field} name="title" placeholder="Title" />
-          <input className={field} name="file" type="file" required />
-          <p className="text-sm leading-6 text-ink/70">Uploads stay private and unapproved. This form does not collect wiring instructions.</p>
-          <button className="rounded-full bg-ink px-4 py-2 text-sm font-bold text-white" type="submit">
-            Upload
-          </button>
-          <ul className="text-sm">
+        <div className="space-y-3 bg-white p-5">
+          <BoundForm action={uploadPrivateFile} className="space-y-3">
+            <h2 className="text-2xl">Private document</h2>
+            <input type="hidden" name="kind" value="document" />
+            <input type="hidden" name="project_id" value={project.id} />
+            <input type="hidden" name="slug" value={project.slug} />
+            <input className={field} name="title" placeholder="Title" />
+            <input className={field} name="file" type="file" required />
+            <p className="text-sm leading-6 text-ink/70">Uploads stay private and unapproved. After upload, approve a document before an assigned investor can download it. This form does not collect wiring instructions.</p>
+            <button className="rounded-full bg-ink px-4 py-2 text-sm font-bold text-white" type="submit">
+              Upload
+            </button>
+          </BoundForm>
+          <ul className="space-y-3 text-sm">
             {documents.map((document) => (
-              <li key={document.id}>
-                {document.title} · {document.visibility} · {document.approval}
+              <li key={document.id} className="border-t border-ink/10 pt-3">
+                <BoundForm action={setDocumentApproval} className="flex flex-wrap items-center gap-3">
+                  <input type="hidden" name="id" value={document.id} />
+                  <span>
+                    {document.title} · {document.visibility} · {document.approval}
+                  </span>
+                  <label className="flex items-center gap-2">
+                    <input name="visibility" type="checkbox" value="public" defaultChecked={document.visibility === "public"} /> Public
+                  </label>
+                  <label className="flex items-center gap-2">
+                    <input name="approval" type="checkbox" value="approved" defaultChecked={document.approval === "approved"} /> Approved
+                  </label>
+                  <button className="font-bold text-link" type="submit">
+                    Update
+                  </button>
+                </BoundForm>
               </li>
             ))}
           </ul>
-        </BoundForm>
+        </div>
       </div>
     </section>
   );
